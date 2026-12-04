@@ -1,4 +1,4 @@
-# Personal Finance Planner — TEST edition (2.5.0-rc1)
+# Personal Finance Planner — TEST edition (2.5.0-rc2)
 
 Experimental TEST build with the optional on-device AI. **Fictional data only.** It uses its own separate vault (`pf-vault-trial`) and never touches the production app or your real data.
 
