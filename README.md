@@ -1,6 +1,8 @@
-# Personal Finance Planner — TEST edition (2.5.0-rc2)
+# Personal Finance Planner — TEST edition (3.1)
 
-Experimental TEST build with the optional on-device AI. **Fictional data only.** It uses its own separate vault (`pf-vault-trial`) and never touches the production app or your real data.
+Candidate build of version 3.1 for verification on iPhone. **Fictional data only.** It uses its own separate vault (`pf-vault-trial`) and never touches the production app (3.0.0) or your real data.
 
-- The AI model is **never** downloaded automatically: Settings → Local artificial intelligence → consent → Download (Qwen2.5 0.5B ≈ 469 MB, or 1.5B ≈ 1.07 GB, from huggingface.co). Nothing about you is sent.
-- Not validated on a physical iPhone yet. Use the guide `docs/2.5/PRUEBA_IPHONE.md` in the main repository.
+- Open the Pages address of this repository in Safari → Share → Add to Home Screen ("PF TEST").
+- Create a new vault with a fictional password.
+- The on-device AI model is never downloaded automatically: Settings → Local artificial intelligence → consent → Download.
+- Not published to production. Production stays at 3.0.0 until the owner's definitive approval.
