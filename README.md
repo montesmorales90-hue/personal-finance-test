@@ -1,8 +1,5 @@
-# Personal Finance Planner — TEST edition (3.1)
+# Personal Finance Planner — 3.1 TEST
 
-Candidate build of version 3.1 for verification on iPhone. **Fictional data only.** It uses its own separate vault (`pf-vault-trial`) and never touches the production app (3.0.0) or your real data.
-
-- Open the Pages address of this repository in Safari → Share → Add to Home Screen ("PF TEST").
-- Create a new vault with a fictional password.
-- The on-device AI model is never downloaded automatically: Settings → Local artificial intelligence → consent → Download.
-- Not published to production. Production stays at 3.0.0 until the owner's definitive approval.
+TEST edition (fictional data, separate storage from the production app).
+Build id: 261208.2154-c6e53f2 — shown in the top bar as "3.1 TEST · b1208.2154" and in Settings → App updates.
+Production (3.0.0) is a different app and is not touched by this repository.
