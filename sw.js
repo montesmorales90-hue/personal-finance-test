@@ -1,7 +1,7 @@
-/* Personal Finance Planner service worker f194c310fc55 (generated) */
-const VERSION = "f194c310fc55";
+/* Personal Finance Planner service worker 8e99033ff56e (generated) */
+const VERSION = "8e99033ff56e";
 const CACHE = "pf-trial-shell-" + VERSION;
-const ASSETS = ["./","./assets/index-BZH6TDpT.js","./assets/index-CKOqsiXM.css","./assets/index-Ci7F_Yem.js","./assets/index-DO_wgDK2.js","./assets/ocr-BdBJMOnK.js","./assets/sql-wasm-Bku9E_kW.wasm","./icons/apple-touch-icon.png","./icons/icon-192.png","./icons/icon-512.png","./icons/maskable-512.png","./index.html","./manifest.webmanifest"];
+const ASSETS = ["./","./assets/index-BZH6TDpT.js","./assets/index-CDs6Vohs.js","./assets/index-CKOqsiXM.css","./assets/index-DO_wgDK2.js","./assets/ocr-BziX2dri.js","./assets/ort.wasm.min-tT04OyDK.js","./assets/sql-wasm-Bku9E_kW.wasm","./icons/apple-touch-icon.png","./icons/icon-192.png","./icons/icon-512.png","./icons/maskable-512.png","./index.html","./manifest.webmanifest"];
 // Install: cache every app file (each one retried), only then skipWaiting. A failure rejects the install and the browser retries at the next update check.
 self.addEventListener('install', (e) => { e.waitUntil((async () => { const c = await caches.open(CACHE); let last; for (let i = 0; i < 3; i++) { try { await c.addAll(ASSETS.map((a) => new Request(a, { cache: 'reload' }))); last = null; break; } catch (err) { last = err; } } if (last) throw last; await self.skipWaiting(); })()); });
 // Activate: drop old caches and take control. When this replaces an OLDER version, every open page is told; pages of this generation answer at once
@@ -44,6 +44,7 @@ self.addEventListener('fetch', (e) => {
     const c = await caches.open(CACHE); const hit = await c.match(r, { ignoreSearch: true }); if (hit) return hit;
     if (u.pathname.indexOf('/ai/') >= 0) { const a = await caches.open("pf-trial-ai-pack"); const ah = await a.match(r, { ignoreSearch: true }); if (ah) return ah; } // on-device language model engine, filled by the page after consent
     if (u.pathname.indexOf('/ocr/') >= 0) { const o = await caches.open("pf-trial-ocr-pack"); const oh = await o.match(r, { ignoreSearch: true }); if (oh) return oh; } // scanner files the page downloaded itself
+    if (u.pathname.indexOf('/sem/') >= 0) { const m = await caches.open("pf-trial-sem-pack"); const mh = await m.match(r, { ignoreSearch: true }); if (mh) return mh; } // on-device semantic classifier files the page downloaded after a tap
     if (r.mode === 'navigate') { const shell = (await c.match('./index.html')) || (await c.match('./')); if (shell) return shell; }
     return fetch(r); // not part of the app shell: pass through, do NOT cache
   })());
