@@ -1,7 +1,7 @@
-/* Personal Finance Planner service worker 6455babdae73 (generated) */
-const VERSION = "6455babdae73";
+/* Personal Finance Planner service worker 1f8b601b47a2 (generated) */
+const VERSION = "1f8b601b47a2";
 const CACHE = "pf-trial-shell-" + VERSION;
-const ASSETS = ["./","./assets/index-BZH6TDpT.js","./assets/index-D1yxJ0JW.css","./assets/index-DO_wgDK2.js","./assets/index-hzW_KwsJ.js","./assets/ocr-CFyevUK1.js","./assets/ort.wasm.min-tT04OyDK.js","./assets/sem-worker-C7ST9xB6.js","./assets/sql-wasm-Bku9E_kW.wasm","./icons/apple-touch-icon.png","./icons/icon-192.png","./icons/icon-512.png","./icons/logo.svg","./icons/maskable-512.png","./index.html","./manifest.webmanifest"];
+const ASSETS = ["./","./assets/index-BZH6TDpT.js","./assets/index-D1yxJ0JW.css","./assets/index-DO_wgDK2.js","./assets/index-DXRdbL4B.js","./assets/ocr-BgV5HLTk.js","./assets/ort.wasm.min-tT04OyDK.js","./assets/sem-worker-C7ST9xB6.js","./assets/sql-wasm-Bku9E_kW.wasm","./icons/apple-touch-icon.png","./icons/icon-192.png","./icons/icon-512.png","./icons/logo.svg","./icons/maskable-512.png","./index.html","./manifest.webmanifest"];
 // Install: cache every app file (each one retried), only then skipWaiting. A failure rejects the install and the browser retries at the next update check.
 self.addEventListener('install', (e) => { e.waitUntil((async () => { const c = await caches.open(CACHE); let last; for (let i = 0; i < 3; i++) { try { await c.addAll(ASSETS.map((a) => new Request(a, { cache: 'reload' }))); last = null; break; } catch (err) { last = err; } } if (last) throw last; await self.skipWaiting(); })()); });
 // Activate: drop old caches and take control. When this replaces an OLDER version, every open page is told; pages of this generation answer at once
